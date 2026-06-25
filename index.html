@@ -228,15 +228,15 @@
                 </svg>
             </div>
 
-            <!-- Tiêu đề màu lam nhạt có loa như ảnh -->
+            <!-- Tiêu đề màu lam nhạt có loa chơi nhạc - ĐÃ LIÊN KẾT TRACK AUDIO track_1.02.m4a -->
             <div class="bg-sky-100 border-b-4 border-blue-900 px-12 py-3 flex justify-between items-center">
                 <h1 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide flex items-center gap-2">
                     Task 2. Read and listen to the dialogue.
-                    <span onclick="playChime()" class="cursor-pointer text-base hover:scale-110 active:scale-95 transition" title="Listen Audio">🔊</span>
+                    <span onclick="playDialogueAudio(this)" class="cursor-pointer text-base hover:scale-110 active:scale-95 transition select-none" title="Play/Pause Audio">🔊</span>
                 </h1>
             </div>
 
-            <!-- Đã sửa lỗi lưới: Có chính xác 2 cột, không bị trùng div khiến vỡ slide -->
+            <!-- Nội dung hội thoại chia đôi 2 cột - text-[14px] -->
             <div class="grid grid-cols-12 gap-6 my-auto px-12 items-stretch h-[115mm]">
                 <!-- Cột trái: Phần 1 (Từ đầu đến Becky: "Great idea!") - text-[14px] -->
                 <div class="col-span-6 bg-white border border-slate-200 rounded-xl p-4 text-[14px] leading-relaxed custom-scrollbar overflow-y-auto">
@@ -246,7 +246,7 @@
                     <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Hi. Nice to meet you!</p>
                     <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> Where are you from, Becky?</p>
                     <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> I'm from London. I moved here two weeks ago.</p>
-                    <!-- Đã cập nhật dòng Ryan nói về skateboarding theo yêu cầu của giáo viên -->
+                    <!-- Đã cập nhật dòng Ryan nói đầy đủ theo yêu cầu của giáo viên -->
                     <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> I love London. I’ve got friends there. I sometimes visit them and we go skateboarding.</p>
                     <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Do you like skateboarding, Becky?</p>
                     <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Not really. But I like ice skating.</p>
@@ -282,7 +282,7 @@
             </div>
 
             <div class="grid grid-cols-12 gap-4 my-auto px-12 items-stretch h-[115mm]">
-                <!-- CỘT TRÁI: Hội thoại đối chiếu sắc nét cỡ chữ 12.5px - Đã cập nhật dòng Ryan nói -->
+                <!-- CỘT TRÁI: Hội thoại đối chiếu sắc nét cỡ chữ 12.5px -->
                 <div class="col-span-5 bg-white border border-slate-200 rounded-xl p-3 text-[12.5px] leading-relaxed custom-scrollbar overflow-y-auto">
                     <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Hi, Izzy. Can I sit here?</p>
                     <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> Yes, of course. This is Becky. She's new.</p>
@@ -290,7 +290,6 @@
                     <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> Hi. Nice to meet you!</p>
                     <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Where are you from, Becky?</p>
                     <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> I'm from London. I moved here two weeks ago.</p>
-                    <!-- Cập nhật dòng Ryan nói về skateboarding -->
                     <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> I love London. I’ve got friends there. I sometimes visit them and we go skateboarding.</p>
                     <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> Do you like skateboarding, Becky?</p>
                     <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> Not really. But I like ice skating.</p>
@@ -368,7 +367,7 @@
             </div>
 
             <div class="grid grid-cols-12 gap-6 my-auto px-12 items-stretch h-[115mm]">
-                <!-- Hội thoại bên trái làm tư liệu tìm từ - Đã đồng bộ dòng skateboarding -->
+                <!-- Hội thoại bên trái làm tư liệu tìm từ -->
                 <div class="col-span-5 bg-white border border-slate-200 rounded-xl p-4 text-[12.5px] leading-relaxed custom-scrollbar overflow-y-auto">
                     <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> I sometimes visit them and we go <strong>skateboarding</strong>.</p>
                     <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Do you like <strong>skateboarding</strong>?</p>
@@ -421,7 +420,7 @@
             </div>
         </div>
 
-        <!-- SLIDE 6: TASK 5 - VOCABULARY EXPANSION (ĐÃ CẬP NHẬT ẢNH MỚI: 7620da58-71bd-4911-ae6f-edd1e6122eef.jpeg) -->
+        <!-- SLIDE 6: TASK 5 - VOCABULARY EXPANSION -->
         <div id="slide6" class="slide-page hidden flex flex-col justify-between h-full bg-amber-50 relative">
             
             <!-- Sticker Ông mặt trời ở góc sườn phải -->
@@ -444,10 +443,10 @@
             </div>
 
             <div class="grid grid-cols-12 gap-6 my-auto px-12 items-center">
-                <!-- Đổi ảnh trang cuối sang ảnh mới (7620da58-71bd-4911-ae6f-edd1e6122eef.jpeg) theo yêu cầu -->
+                <!-- Đường dẫn ảnh GitHub chuẩn raw.githubusercontent -->
                 <div class="col-span-5 flex justify-center">
                     <div class="bg-white p-3 rounded-2xl shadow-xl border-4 border-purple-900 -rotate-1 max-h-[220px] overflow-hidden">
-                        <img src="7620da58-71bd-4911-ae6f-edd1e6122eef.jpeg" class="rounded-xl object-cover h-[180px] w-full" onerror="this.onerror=null; this.src='Screenshot 2026-06-25 at 20.30.12.jpg';">
+                        <img src="https://github.com/klinhnguyen2012/PET-Pre-Intermediate-Demo-Test-/blob/main/Last-page-image.jpg?raw=true" class="rounded-xl object-cover h-[180px] w-full" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/klinhnguyen2012/PET-Pre-Intermediate-Demo-Test-/main/Last-page-image.jpg';">
                     </div>
                 </div>
 
@@ -518,10 +517,19 @@
         }
 
         // Chuyển trực tiếp đến một slide cụ thể và đồng bộ hóa các dấu chấm tròn chỉ số
+        let dialogueAudio = null;
         function goToSlide(number) {
             document.querySelectorAll('.slide-page').forEach(slide => slide.classList.add('hidden'));
             document.getElementById('slide' + number).classList.remove('hidden');
             currentActiveSlide = number;
+            
+            // Dừng tệp âm thanh bài nghe thoại khi chuyển slide để tránh chồng âm
+            if (dialogueAudio) {
+                dialogueAudio.pause();
+                dialogueAudio.currentTime = 0;
+                // Khôi phục lại icon loa về trạng thái ban đầu 🔊
+                document.querySelectorAll('[onclick^="playDialogueAudio"]').forEach(el => el.innerText = "🔊");
+            }
             
             // Cập nhật trạng thái các dấu chấm điều hướng ở cuối
             document.querySelectorAll('.dot').forEach((dot, index) => {
@@ -543,7 +551,7 @@
         });
 
         // ----------------------------------------------------
-        // HỆ THỐNG PHÁT THUẬT TOÁN ÂM THANH (WEB AUDIO API SINH ÂM)
+        // HỆ THỐNG PHÁT THUẬT TOÁN ÂM THANH (WEB AUDIO API SINH ÂM CHO ĐÁP ÁN)
         // ----------------------------------------------------
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -575,6 +583,25 @@
             gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
             osc.start();
             osc.stop(audioCtx.currentTime + 0.3);
+        }
+
+        // ----------------------------------------------------
+        // HỆ THỐNG PHÁT FILE NGHE THOẠI TRỰC TIẾP track_1.02.m4a
+        // ----------------------------------------------------
+        function playDialogueAudio(btn) {
+            if (!dialogueAudio) {
+                dialogueAudio = new Audio('track_1.02.m4a');
+                dialogueAudio.onended = () => {
+                    btn.innerText = "🔊";
+                };
+            }
+            if (dialogueAudio.paused) {
+                dialogueAudio.play().catch(err => console.log("Audio play failed:", err));
+                btn.innerText = "⏸️";
+            } else {
+                dialogueAudio.pause();
+                btn.innerText = "🔊";
+            }
         }
 
         // ----------------------------------------------------
@@ -744,6 +771,7 @@
             ctx.stroke();
         }
 
+        // Đảm bảo nét vẽ kết thúc mượt mà
         function stopDrawing() {
             isDrawing = false;
         }
