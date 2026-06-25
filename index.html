@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ami Connect - English Competency Assessment (B1-B2 Level)</title>
+    <!-- Nhúng thư viện Tailwind CSS hỗ trợ phát triển giao diện nhanh và tùy biến -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Đảm bảo tỷ lệ khung hình chuẩn 16:9 cho toàn bộ hệ slide */
+        .slide-container {
+            width: 1024px;
+            height: 576px;
+            aspect-ratio: 16 / 9;
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            user-select: none;
+            background-color: #0f172a;
+        }
+
+        /* Tạo hiệu ứng nhãn dán sticker đổ bóng nổi */
+        .sticker-shadow {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Chuyển động nhẹ nhàng mô phỏng trôi lơ lửng trong không gian */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .floating-sticker {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Thanh trượt cuộn tùy biến cho hội thoại dài */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 overflow-hidden">
+
+    <!-- BẢNG ĐIỀU KHIỂN SƯ PHẠM (TEACHER CONTROL PANEL) -->
+    <div class="mb-3 flex items-center justify-between w-full max-w-[1024px] bg-slate-800 text-white px-4 py-2 rounded-lg shadow-lg">
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Class Board Console:</span>
+            <!-- Công cụ Bút viết bảng vẽ trực tuyến -->
+            <button onclick="togglePen()" id="penBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-3 py-1.5 rounded font-semibold transition flex items-center gap-1.5">
+                ✏️ Board Pen: <span id="penState">OFF</span>
+            </button>
+            <button onclick="clearInk()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs px-3 py-1.5 rounded font-semibold transition">
+                🗑️ Clear Drawings
+            </button>
+            <div class="flex gap-1" id="penColors">
+                <button onclick="setPenColor('#ef4444')" class="w-5 h-5 rounded-full bg-red-500 border border-white cursor-pointer transition transform hover:scale-110"></button>
+                <button onclick="setPenColor('#3b82f6')" class="w-5 h-5 rounded-full bg-blue-500 border border-white cursor-pointer transition transform hover:scale-110"></button>
+                <button onclick="setPenColor('#22c55e')" class="w-5 h-5 rounded-full bg-green-500 border border-white cursor-pointer transition transform hover:scale-110"></button>
+                <button onclick="setPenColor('#eab308')" class="w-5 h-5 rounded-full bg-yellow-500 border border-white cursor-pointer transition transform hover:scale-110"></button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Nút bật/tắt hiển thị toàn bộ đáp án của slide hiện tại -->
+            <button onclick="toggleAllAnswers()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3 py-1.5 rounded font-semibold transition">
+                👁️ Show/Hide Answers
+            </button>
+        </div>
+    </div>
+
+    <!-- KHUNG CHỨA SLIDE CHUẨN 16:9 -->
+    <div class="slide-container relative bg-white rounded-2xl shadow-2xl overflow-hidden border-8 border-purple-950 flex flex-col justify-between">
+        
+        <!-- CANVAS VẼ TỰ DO (UPON WHITEBOARD LAYER) -->
+        <canvas id="paintCanvas" class="absolute top-0 left-0 w-full h-full z-40 pointer-events-none"></canvas>
+
+        <!-- SLIDE 1: GIỚI THIỆU & RAPPORT BUILDING -->
+        <div id="slide1" class="slide-page p-6 flex flex-col justify-between h-full">
+            <div class="slide-header flex justify-between items-center border-b pb-2">
+                <!-- Vector logo chuẩn của Ami Connect -->
+                <div class="brand-logo text-blue-900 font-extrabold text-xl tracking-tight">
+                    AMI <span class="text-amber-500">CONNECT</span>
+                </div>
+                <div class="slide-title text-slate-500 font-bold text-xs uppercase tracking-widest">English Placement Assessment (B1-B2)</div>
+                <div class="page-indicator text-slate-400 font-bold text-xs">Slide 1 / 6</div>
+            </div>
+
+            <!-- Nội dung chính được chia thành 2 cột -->
+            <div class="grid grid-cols-12 gap-6 my-auto items-center">
+                <div class="col-span-6 pr-4 flex flex-col justify-between">
+                    <div>
+                        <h1 class="text-3xl font-extrabold text-blue-900 leading-tight">Junior Competency Placement</h1>
+                        <p class="text-sm text-slate-600 mt-2">Designed for Grade 6 Students entering intermediate communication programs.</p>
+                    </div>
+                    
+                    <div class="flex gap-4 items-center mt-4">
+                        <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl flex-1">
+                            <span class="text-blue-700 font-bold text-[11px] block mb-1">👋 WARM CONNECTION — RAPPORT BUILDING</span>
+                            <p class="text-xs text-slate-600 leading-normal">
+                                Chào hỏi nồng nhiệt! Giáo viên bắt đầu bằng các câu hỏi gợi mở để giúp con cởi mở, tự tin bộc lộ suy nghĩ cá nhân.
+                            </p>
+                        </div>
+                        
+                        <!-- Lồng ảnh lớp học thật (image_3f3b49.jpg) làm nhãn dán polaroid xinh xắn chống trống trải -->
+                        <div class="bg-white p-1.5 rounded-lg shadow-md border border-slate-200 rotate-2 w-28 shrink-0 hover:scale-105 transition-all duration-300">
+                            <img src="image_3f3b49.jpg" class="rounded w-full h-16 object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=200&auto=format&fit=crop'">
+                        </div>
+                    </div>
+
+                    <!-- Ô điền thông tin học sinh -->
+                    <div class="mt-4 p-3 bg-slate-50 border rounded-lg flex flex-col gap-2">
+                        <div class="flex items-center text-xs">
+                            <span class="font-bold text-slate-700 w-24">Student Name:</span>
+                            <input type="text" placeholder="Type here..." class="bg-transparent border-b border-slate-300 focus:outline-none focus:border-blue-500 flex-1 px-1 font-bold text-blue-800">
+                        </div>
+                        <div class="flex items-center text-xs">
+                            <span class="font-bold text-slate-700 w-24">Date:</span>
+                            <input type="text" id="currentDate" class="bg-transparent border-b border-slate-300 focus:outline-none focus:border-blue-500 flex-1 px-1 text-slate-600">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-6 flex flex-col gap-3">
+                    <h2 class="text-blue-900 font-bold text-sm border-l-4 border-amber-500 pl-2">Warm-Up Communication Questions</h2>
+                    <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl">
+                        <div class="font-bold text-xs text-slate-800">Q1. What is your favorite subject at school?</div>
+                        <div class="text-[10px] text-slate-500 italic mt-0.5">What makes this subject exciting for you? Tell me more!</div>
+                    </div>
+                    <div class="p-3 bg-indigo-50 border border-indigo-100 rounded-xl">
+                        <div class="font-bold text-xs text-slate-800">Q2. What are your favorite activities after class?</div>
+                        <div class="text-[10px] text-slate-500 italic mt-0.5">How do you usually spend your weekends or free time?</div>
+                    </div>
+                    <div class="p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
+                        <div class="font-bold text-xs text-slate-800">Q3. Do you prefer active sports or indoor hobbies? Why?</div>
+                        <div class="text-[10px] text-slate-500 italic mt-0.5">Do you practice them alone or with your friends?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: TASK 1 - DESCRIBE THE PHOTO -->
+        <div id="slide2" class="slide-page hidden flex flex-col justify-between h-full bg-violet-50 relative">
+            
+            <!-- Sticker Tên lửa bên trái sườn ngoài -->
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 z-10 floating-sticker sticker-shadow">
+                <svg width="60" height="90" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 8C32 8 48 24 48 48C48 64 40 72 32 72C24 72 16 64 16 48C16 24 32 8 32 8Z" fill="#ec4899"/>
+                    <path d="M32 8C32 8 24 24 24 48C24 64 28 72 32 72C36 72 40 64 40 48C40 24 32 8 32 8Z" fill="#f472b6"/>
+                    <circle cx="32" cy="36" r="6" fill="#fef08a" stroke="#db2777" stroke-width="2"/>
+                    <path d="M16 48C16 48 8 52 8 64C8 70 16 68 16 68V48Z" fill="#a855f7"/>
+                    <path d="M48 48C48 48 56 52 56 64C56 70 48 68 48 68V48Z" fill="#a855f7"/>
+                    <path d="M28 72L24 88L32 82L40 88L36 72H28Z" fill="#f97316"/>
+                </svg>
+            </div>
+
+            <!-- Sticker Sao băng bên phái sườn ngoài -->
+            <div class="absolute right-3 top-1/3 z-10 floating-sticker sticker-shadow">
+                <svg width="55" height="55" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 52L40 24M8 44L28 16M4 36L16 8" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 6"/>
+                    <path d="M48 16L52 28L64 32L52 36L48 48L44 36L32 32L44 28L48 16Z" fill="#fde047"/>
+                </svg>
+            </div>
+
+            <!-- Tiêu đề màu vàng giống ảnh chụp màn hình -->
+            <div class="bg-amber-100 border-b-4 border-purple-800 px-12 py-3">
+                <h1 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide">
+                    Task 1. Describe the photo. Where are the people? What are they doing?
+                </h1>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto px-12 items-center">
+                <!-- Cột chứa bức ảnh căn tin chuẩn đã đổi sang ảnh cafeteria hoàn toàn mới -->
+                <div class="col-span-6 flex justify-center">
+                    <div class="bg-white p-3 rounded-2xl shadow-xl border-4 border-purple-900 rotate-1 max-w-[340px] overflow-hidden">
+                        <img src="https://media.istockphoto.com/id/641510086/photo/diverse-teenage-friends-eat-lunch-in-school-cafeteria.jpg?s=612x612&w=0&k=20&c=VvJjvfrnriSHIsHee5uKp66fmaSEWBSD4tcFOtaSdSs=" class="rounded-xl object-cover h-[200px] w-full" onerror="this.onerror=null; this.src='canteen_clean.jpg';">
+                    </div>
+                </div>
+
+                <!-- Các khối nhập đáp án hoặc nhấp để lộ đáp án cho GV -->
+                <div class="col-span-6 flex flex-col gap-4">
+                    <h2 class="text-blue-900 font-bold text-sm border-l-4 border-amber-500 pl-2">Answers Observation</h2>
+                    
+                    <div class="bg-white p-4 rounded-xl border-2 border-purple-300 shadow-md">
+                        <div class="text-xs text-slate-500 font-semibold mb-1">Answer 1: Where are they?</div>
+                        <div onclick="revealAnswer(this, 'The people are in a canteen.')" class="h-10 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-slate-50 transition text-xs font-bold text-slate-400">
+                            Click to reveal answer
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border-2 border-purple-300 shadow-md">
+                        <div class="text-xs text-slate-500 font-semibold mb-1">Answer 2: What are they doing?</div>
+                        <div onclick="revealAnswer(this, 'They are having lunch / chatting.')" class="h-10 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-slate-50 transition text-xs font-bold text-slate-400">
+                            Click to reveal answer
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-purple-950 text-white py-1 px-12 text-[10px] flex justify-between">
+                <span>AMI CONNECT SYSTEM</span>
+                <span class="page-indicator">Slide 2 / 6</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: TASK 2 - READ THE DIALOGUE (CỠ CHỮ TO ĐẸP CÂN ĐỐI - 14px) -->
+        <div id="slide3" class="slide-page hidden flex flex-col justify-between h-full bg-slate-50 relative">
+            
+            <!-- Sticker UFO ở đáy góc phải hội thoại -->
+            <div class="absolute right-6 bottom-8 z-10 floating-sticker sticker-shadow">
+                <svg width="60" height="45" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="32" cy="18" rx="14" ry="10" fill="#a5f3fc" stroke="#0891b2" stroke-width="2"/>
+                    <path d="M12 28C12 22 20 20 32 20C44 20 52 22 52 28C52 34 44 36 32 34C20 34 12 32 12 28Z" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+                    <circle cx="20" cy="28" r="2" fill="#fde047"/>
+                    <circle cx="32" cy="29" r="2" fill="#fde047"/>
+                    <circle cx="44" cy="28" r="2" fill="#fde047"/>
+                    <path d="M22 34L18 42M42 34L46 42" stroke="#6b21a8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Tiêu đề màu lam nhạt có loa như ảnh -->
+            <div class="bg-sky-100 border-b-4 border-blue-900 px-12 py-3 flex justify-between items-center">
+                <h1 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide flex items-center gap-2">
+                    Task 2. Read and listen to the dialogue.
+                    <span onclick="playChime()" class="cursor-pointer text-base hover:scale-110 active:scale-95 transition" title="Listen Audio">🔊</span>
+                </h1>
+            </div>
+
+            <!-- Đã sửa lỗi lưới: Có chính xác 2 cột, không bị trùng div khiến vỡ slide -->
+            <div class="grid grid-cols-12 gap-6 my-auto px-12 items-stretch h-[115mm]">
+                <!-- Cột trái: Phần 1 (Từ đầu đến Becky: "Great idea!") - text-[14px] -->
+                <div class="col-span-6 bg-white border border-slate-200 rounded-xl p-4 text-[14px] leading-relaxed custom-scrollbar overflow-y-auto">
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> Hi, Izzy. Can I sit here?</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Yes, of course. This is Becky. She's new.</p>
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> Hi, Becky. I'm Ryan, Izzy's brother.</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Hi. Nice to meet you!</p>
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> Where are you from, Becky?</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> I'm from London. I moved here two weeks ago.</p>
+                    <!-- Đã cập nhật dòng Ryan nói về skateboarding theo yêu cầu của giáo viên -->
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> I love London. I’ve got friends there. I sometimes visit them and we go skateboarding.</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Do you like skateboarding, Becky?</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Not really. But I like ice skating.</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Me too! Let's go ice skating after school.</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Great idea!</p>
+                </div>
+
+                <!-- Cột phải: Phần 2 (Hội thoại còn lại) - text-[14px] -->
+                <div class="col-span-6 bg-white border border-slate-200 rounded-xl p-4 text-[14px] leading-relaxed custom-scrollbar overflow-y-auto pr-8">
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> I’m not very keen on ice skating. What do you think of bowling?</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Bowling? I hate it.</p>
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> Oh. Actually, I don’t mind ice skating…</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> There’s the bell. I’ve got maths, then history.</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> I’ve got PE now. I love PE! See you after school, Izzy!</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Bye, Becky.</p>
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> Yeah… Bye..</p>
+                </div>
+            </div>
+
+            <div class="bg-blue-900 text-white py-1 px-12 text-[10px] flex justify-between">
+                <span>AMI CONNECT SYSTEM</span>
+                <span class="page-indicator">Slide 3 / 6</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: TASK 3 - TRUE OR FALSE? (CỠ CHỮ HỘI THOẠI TRÁI - 12.5px) -->
+        <div id="slide4" class="slide-page hidden flex flex-col justify-between h-full bg-violet-50 relative">
+            
+            <div class="bg-sky-100 border-b-4 border-purple-800 px-12 py-3">
+                <h1 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide">
+                    Task 3. Are the sentences true or false? Write T or F.
+                </h1>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 my-auto px-12 items-stretch h-[115mm]">
+                <!-- CỘT TRÁI: Hội thoại đối chiếu sắc nét cỡ chữ 12.5px - Đã cập nhật dòng Ryan nói -->
+                <div class="col-span-5 bg-white border border-slate-200 rounded-xl p-3 text-[12.5px] leading-relaxed custom-scrollbar overflow-y-auto">
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Hi, Izzy. Can I sit here?</p>
+                    <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> Yes, of course. This is Becky. She's new.</p>
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Hi, Becky. I'm Ryan, Izzy's brother.</p>
+                    <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> Hi. Nice to meet you!</p>
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Where are you from, Becky?</p>
+                    <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> I'm from London. I moved here two weeks ago.</p>
+                    <!-- Cập nhật dòng Ryan nói về skateboarding -->
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> I love London. I’ve got friends there. I sometimes visit them and we go skateboarding.</p>
+                    <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> Do you like skateboarding, Becky?</p>
+                    <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> Not really. But I like ice skating.</p>
+                    <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> Me too! Let's go ice skating after school.</p>
+                    <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> Great idea!</p>
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> I’m not very keen on ice skating. What do you think of bowling?</p>
+                    <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> Bowling? I hate it.</p>
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Oh. Actually, I don’t mind ice skating…</p>
+                    <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> There’s the bell. I’ve got maths, then history.</p>
+                    <p class="mb-1"><strong class="text-emerald-600">Becky:</strong> I’ve got PE now. I love PE! See you after school, Izzy!</p>
+                    <p class="mb-1"><strong class="text-pink-600">Izzy:</strong> Bye, Becky.</p>
+                    <p class="mb-1"><strong class="text-blue-950">Ryan:</strong> Yeah… Bye..</p>
+                </div>
+
+                <!-- CỘT PHẢI: DANH SÁCH CÂU HỎI ĐÚNG / SAI (TRUE OR FALSE) -->
+                <div class="col-span-7 flex flex-col gap-1.5 justify-center">
+                    <div class="flex justify-between items-center bg-yellow-100 border border-amber-300 p-2 rounded-lg text-[10px]">
+                        <span class="font-bold text-slate-800">1. This is the first time Izzy and Ryan meet.</span>
+                        <div class="flex gap-1" data-answer="F">
+                            <button onclick="checkTF(this, 'T')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">T</button>
+                            <button onclick="checkTF(this, 'F')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">F</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-green-100 border border-green-300 p-2 rounded-lg text-[10px]">
+                        <span class="font-bold text-slate-800">2. This is the first time Becky and Ryan meet.</span>
+                        <div class="flex gap-1" data-answer="T">
+                            <button onclick="checkTF(this, 'T')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">T</button>
+                            <button onclick="checkTF(this, 'F')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">F</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-emerald-100 border border-emerald-300 p-2 rounded-lg text-[10px]">
+                        <span class="font-bold text-slate-800">3. Ryan sometimes goes skateboarding in London.</span>
+                        <div class="flex gap-1" data-answer="T">
+                            <button onclick="checkTF(this, 'T')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">T</button>
+                            <button onclick="checkTF(this, 'F')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">F</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-teal-100 border border-teal-300 p-2 rounded-lg text-[10px]">
+                        <span class="font-bold text-slate-800">4. Becky does not like skateboarding or bowling.</span>
+                        <div class="flex gap-1" data-answer="T">
+                            <button onclick="checkTF(this, 'T')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">T</button>
+                            <button onclick="checkTF(this, 'F')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">F</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-cyan-100 border border-cyan-300 p-2 rounded-lg text-[10px]">
+                        <span class="font-bold text-slate-800">5. Ryan and Becky agree to go ice skating after school.</span>
+                        <div class="flex gap-1" data-answer="F">
+                            <button onclick="checkTF(this, 'T')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">T</button>
+                            <button onclick="checkTF(this, 'F')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">F</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center bg-sky-100 border border-sky-300 p-2 rounded-lg text-[10px]">
+                        <span class="font-bold text-slate-800">6. Izzy and Becky have got PE next.</span>
+                        <div class="flex gap-1" data-answer="F">
+                            <button onclick="checkTF(this, 'T')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">T</button>
+                            <button onclick="checkTF(this, 'F')" class="w-7 h-7 bg-white hover:bg-slate-100 border rounded font-extrabold transition">F</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-purple-950 text-white py-1 px-12 text-[10px] flex justify-between">
+                <span>AMI CONNECT SYSTEM</span>
+                <span class="page-indicator">Slide 4 / 6</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: TASK 4 - GROUPING CHALLENGE -->
+        <div id="slide5" class="slide-page hidden flex flex-col justify-between h-full bg-slate-50 relative">
+            
+            <div class="bg-sky-100 border-b-4 border-blue-900 px-12 py-3">
+                <h1 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide">
+                    Task 4. Add three words from the dialogue in task 2 to each list.
+                </h1>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 my-auto px-12 items-stretch h-[115mm]">
+                <!-- Hội thoại bên trái làm tư liệu tìm từ - Đã đồng bộ dòng skateboarding -->
+                <div class="col-span-5 bg-white border border-slate-200 rounded-xl p-4 text-[12.5px] leading-relaxed custom-scrollbar overflow-y-auto">
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> I sometimes visit them and we go <strong>skateboarding</strong>.</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Do you like <strong>skateboarding</strong>?</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> Not really. But I like <strong>ice skating</strong>.</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> Let's go <strong>ice skating</strong> after school.</p>
+                    <p class="mb-1.5"><strong class="text-blue-950">Ryan:</strong> What do you think of <strong>bowling</strong>?</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> <strong>Bowling</strong>? I hate it.</p>
+                    <p class="mb-1.5"><strong class="text-pink-600">Izzy:</strong> I've got <strong>maths</strong>, then <strong>history</strong>.</p>
+                    <p class="mb-1.5"><strong class="text-emerald-600">Becky:</strong> I've got <strong>PE</strong> now. I love <strong>PE</strong>!</p>
+                </div>
+
+                <!-- Bảng phân cột tương tác -->
+                <div class="col-span-7 flex flex-col justify-center">
+                    <table class="w-full border-collapse border-2 border-blue-900 text-xs shadow-lg">
+                        <thead>
+                            <tr class="bg-blue-900 text-white font-bold text-center">
+                                <th class="border border-blue-950 p-2.5 w-1/2">Sports and Hobbies</th>
+                                <th class="border border-blue-950 p-2.5 w-1/2">School Subjects</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white">
+                                <td class="border border-slate-300 p-2.5 text-blue-800 font-bold">board game</td>
+                                <td class="border border-slate-300 p-2.5 text-purple-800 font-bold">drama</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="border border-slate-300 p-2.5 text-blue-800 font-bold">drawing</td>
+                                <td class="border border-slate-300 p-2.5 text-purple-800 font-bold">IT</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td onclick="revealAnswer(this, 'skateboarding')" class="border border-slate-300 p-2.5 text-center text-slate-400 border-dashed cursor-pointer font-bold hover:bg-slate-50">Click to reveal</td>
+                                <td onclick="revealAnswer(this, 'maths')" class="border border-slate-300 p-2.5 text-center text-slate-400 border-dashed cursor-pointer font-bold hover:bg-slate-50">Click to reveal</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td onclick="revealAnswer(this, 'ice skating')" class="border border-slate-300 p-2.5 text-center text-slate-400 border-dashed cursor-pointer font-bold hover:bg-slate-50">Click to reveal</td>
+                                <td onclick="revealAnswer(this, 'history')" class="border border-slate-300 p-2.5 text-center text-slate-400 border-dashed cursor-pointer font-bold hover:bg-slate-50">Click to reveal</td>
+                            </tr>
+                            <tr class="bg-white">
+                                <td onclick="revealAnswer(this, 'bowling')" class="border border-slate-300 p-2.5 text-center text-slate-400 border-dashed cursor-pointer font-bold hover:bg-slate-50">Click to reveal</td>
+                                <td onclick="revealAnswer(this, 'PE')" class="border border-slate-300 p-2.5 text-center text-slate-400 border-dashed cursor-pointer font-bold hover:bg-slate-50">Click to reveal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-blue-900 text-white py-1 px-12 text-[10px] flex justify-between">
+                <span>AMI CONNECT SYSTEM</span>
+                <span class="page-indicator">Slide 5 / 6</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: TASK 5 - VOCABULARY EXPANSION (ĐÃ CẬP NHẬT ẢNH MỚI: 7620da58-71bd-4911-ae6f-edd1e6122eef.jpeg) -->
+        <div id="slide6" class="slide-page hidden flex flex-col justify-between h-full bg-amber-50 relative">
+            
+            <!-- Sticker Ông mặt trời ở góc sườn phải -->
+            <div class="absolute right-4 top-1/4 z-10 floating-sticker sticker-shadow">
+                <svg width="65" height="65" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="16" fill="#fde047" stroke="#eab308" stroke-width="3"/>
+                    <!-- Mặt cười ấm áp -->
+                    <circle cx="27" cy="29" r="1.5" fill="#1e293b"/>
+                    <circle cx="37" cy="29" r="1.5" fill="#1e293b"/>
+                    <path d="M27 36C27 36 30 39 32 36C34 33 37 36 37 36" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Các tia nắng xung quanh -->
+                    <path d="M32 6V10M32 54V58M6 32H10M54 32H58M14 14L17 17M47 47L50 50M14 50L17 47M47 14L50 17" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="bg-amber-100 border-b-4 border-purple-800 px-12 py-3">
+                <h1 class="text-sm font-extrabold text-blue-950 uppercase tracking-wide">
+                    Task 5. How many more words can you add to the lists?
+                </h1>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 my-auto px-12 items-center">
+                <!-- Đổi ảnh trang cuối sang ảnh mới (7620da58-71bd-4911-ae6f-edd1e6122eef.jpeg) theo yêu cầu -->
+                <div class="col-span-5 flex justify-center">
+                    <div class="bg-white p-3 rounded-2xl shadow-xl border-4 border-purple-900 -rotate-1 max-h-[220px] overflow-hidden">
+                        <img src="7620da58-71bd-4911-ae6f-edd1e6122eef.jpeg" class="rounded-xl object-cover h-[180px] w-full" onerror="this.onerror=null; this.src='Screenshot 2026-06-25 at 20.30.12.jpg';">
+                    </div>
+                </div>
+
+                <!-- Cột hiển thị đáp án khi được click -->
+                <div class="col-span-7 flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded-xl border-2 border-purple-300 shadow-md">
+                        <strong class="text-xs text-blue-900 block mb-1">🔍 Subjects (from pictures):</strong>
+                        <div onclick="revealAnswer(this, 'chemistry, geography, music')" class="h-10 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-slate-50 transition text-xs font-bold text-slate-400">
+                            Click to reveal
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border-2 border-purple-300 shadow-md">
+                        <strong class="text-xs text-blue-900 block mb-1">🎨 Hobbies (from pictures):</strong>
+                        <div onclick="revealAnswer(this, 'gymnastics, chess, dance / dancing')" class="h-10 border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-slate-50 transition text-xs font-bold text-slate-400">
+                            Click to reveal
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-purple-950 text-white py-1 px-12 text-[10px] flex justify-between">
+                <span>AMI CONNECT SYSTEM</span>
+                <span class="page-indicator">Slide 6 / 6</span>
+            </div>
+        </div>
+
+        <!-- BẬT/TẮT ĐIỀU HƯỚNG BOTTOM BAR -->
+        <div class="p-4 bg-slate-100 border-t flex justify-between items-center z-30">
+            <button onclick="prevSlide()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">
+                ⬅️ Back
+            </button>
+            <div class="flex gap-2">
+                <span onclick="goToSlide(1)" class="dot w-3 h-3 rounded-full bg-blue-900 cursor-pointer transition"></span>
+                <span onclick="goToSlide(2)" class="dot w-3 h-3 rounded-full bg-slate-300 cursor-pointer transition"></span>
+                <span onclick="goToSlide(3)" class="dot w-3 h-3 rounded-full bg-slate-300 cursor-pointer transition"></span>
+                <span onclick="goToSlide(4)" class="dot w-3 h-3 rounded-full bg-slate-300 cursor-pointer transition"></span>
+                <span onclick="goToSlide(5)" class="dot w-3 h-3 rounded-full bg-slate-300 cursor-pointer transition"></span>
+                <span onclick="goToSlide(6)" class="dot w-3 h-3 rounded-full bg-slate-300 cursor-pointer transition"></span>
+            </div>
+            <button onclick="nextSlide()" class="bg-blue-900 hover:bg-blue-800 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition">
+                Next ➡️
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT HỖ TRỢ TOÀN BỘ SỰ KIỆN TƯƠNG TÁC -->
+    <script>
+        let currentActiveSlide = 1;
+        const totalSlides = 6;
+        
+        // Tự động cập nhật ngày kiểm tra hiện tại theo định dạng ngày/tháng/năm
+        document.getElementById('currentDate').value = new Date().toLocaleDateString('en-GB');
+
+        // Hàm điều hướng slide tiếp theo
+        function nextSlide() {
+            if (currentActiveSlide < totalSlides) {
+                goToSlide(currentActiveSlide + 1);
+            }
+        }
+
+        // Hàm lùi lại slide trước
+        function prevSlide() {
+            if (currentActiveSlide > 1) {
+                goToSlide(currentActiveSlide - 1);
+            }
+        }
+
+        // Chuyển trực tiếp đến một slide cụ thể và đồng bộ hóa các dấu chấm tròn chỉ số
+        function goToSlide(number) {
+            document.querySelectorAll('.slide-page').forEach(slide => slide.classList.add('hidden'));
+            document.getElementById('slide' + number).classList.remove('hidden');
+            currentActiveSlide = number;
+            
+            // Cập nhật trạng thái các dấu chấm điều hướng ở cuối
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if (index + 1 === number) {
+                    dot.classList.remove('bg-slate-300');
+                    dot.classList.add('bg-blue-900');
+                } else {
+                    dot.classList.remove('bg-blue-900');
+                    dot.classList.add('bg-slate-300');
+                }
+            });
+            clearInk(); // Xóa các vết nét vẽ khi đổi slide để tránh đè vẽ
+        }
+
+        // Cho phép dùng nút mũi tên trái/phải trên bàn phím để đổi slide
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // ----------------------------------------------------
+        // HỆ THỐNG PHÁT THUẬT TOÁN ÂM THANH (WEB AUDIO API SINH ÂM)
+        // ----------------------------------------------------
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playChime() {
+            // Chime báo đúng hoặc mở thành công
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
+            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.6);
+        }
+
+        function playBuzz() {
+            // Buzz báo sai hoặc cảnh báo
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        }
+
+        // ----------------------------------------------------
+        // HOẠT ĐỘNG CLICK ĐỂ MỞ ĐÁP ÁN (REVEAL ANSWERS)
+        // ----------------------------------------------------
+        function revealAnswer(element, answerText) {
+            if (element.classList.contains('bg-green-100')) {
+                // Nếu đã hiện đáp án rồi thì có thể click lại để ẩn
+                element.classList.remove('bg-green-100', 'text-green-800', 'border-green-400');
+                element.classList.add('border-dashed', 'text-slate-400');
+                element.innerText = "Click to reveal";
+                playBuzz();
+            } else {
+                // Hiện đáp án và phát âm thanh thành công
+                element.classList.remove('border-dashed', 'text-slate-400');
+                element.classList.add('bg-green-100', 'text-green-800', 'border-green-400');
+                element.innerText = answerText;
+                playChime();
+            }
+        }
+
+        // Bật hiển thị toàn bộ đáp án của slide hiện tại
+        function toggleAllAnswers() {
+            const currentSlide = document.getElementById('slide' + currentActiveSlide);
+            const clickableFields = currentSlide.querySelectorAll('[onclick^="revealAnswer"]');
+            
+            let isAllRevealed = true;
+            clickableFields.forEach(field => {
+                if (!field.classList.contains('bg-green-100')) {
+                    isAllRevealed = false;
+                }
+            });
+
+            if (isAllRevealed) {
+                // Ẩn tất cả nếu mọi thứ đang hiển thị
+                clickableFields.forEach(field => {
+                    field.classList.remove('bg-green-100', 'text-green-800', 'border-green-400');
+                    field.classList.add('border-dashed', 'text-slate-400');
+                    field.innerText = "Click to reveal";
+                });
+                playBuzz();
+            } else {
+                // Hiển thị toàn bộ
+                clickableFields.forEach(field => {
+                    const clickAttr = field.getAttribute('onclick');
+                    const match = clickAttr.match(/'([^']+)'/);
+                    if (match && match[1]) {
+                        field.classList.remove('border-dashed', 'text-slate-400');
+                        field.classList.add('bg-green-100', 'text-green-800', 'border-green-400');
+                        field.innerText = match[1];
+                    }
+                });
+                playChime();
+            }
+        }
+
+        // Kiểm tra đáp án True/False ở Task 3
+        function checkTF(btn, choice) {
+            const parent = btn.parentElement;
+            const correctAnswer = parent.getAttribute('data-answer');
+            
+            // Xóa trạng thái của các nút cũ
+            parent.querySelectorAll('button').forEach(b => {
+                b.classList.remove('bg-green-500', 'bg-red-500', 'text-white', 'border-green-600', 'border-red-600');
+                b.classList.add('bg-white', 'text-slate-800');
+            });
+
+            if (choice === correctAnswer) {
+                btn.classList.remove('bg-white');
+                btn.classList.add('bg-green-500', 'text-white', 'border-green-600');
+                playChime();
+            } else {
+                btn.classList.remove('bg-white');
+                btn.classList.add('bg-red-500', 'text-white', 'border-red-600');
+                playBuzz();
+            }
+        }
+
+        // ----------------------------------------------------
+        // HỆ THỐNG VẼ LÊN LỚP SLIDE (BOARD PEN LAYER)
+        // ----------------------------------------------------
+        const canvas = document.getElementById('paintCanvas');
+        const ctx = canvas.getContext('2d');
+        let drawingMode = false;
+        let isDrawing = false;
+        let penColor = '#ef4444'; // Mặc định màu đỏ nổi bật
+
+        // Thiết lập kích thước canvas đồng bộ
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', resizeCanvas);
+        setTimeout(resizeCanvas, 500);
+
+        function togglePen() {
+            drawingMode = !drawingMode;
+            const stateText = document.getElementById('penState');
+            const penBtn = document.getElementById('penBtn');
+            if (drawingMode) {
+                stateText.innerText = "ON";
+                penBtn.classList.remove('bg-indigo-600');
+                penBtn.classList.add('bg-rose-500');
+                canvas.classList.remove('pointer-events-none');
+            } else {
+                stateText.innerText = "OFF";
+                penBtn.classList.remove('bg-rose-500');
+                penBtn.classList.add('bg-indigo-600');
+                canvas.classList.add('pointer-events-none');
+            }
+        }
+
+        function setPenColor(color) {
+            penColor = color;
+            playChime();
+        }
+
+        function clearInk() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Sự kiện vẽ chuột
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        // Sự kiện vẽ cảm ứng (iPad/Màn hình thông minh)
+        canvas.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousedown', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        });
+        canvas.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        });
+        canvas.addEventListener('touchend', () => {
+            const mouseEvent = new MouseEvent('mouseup', {});
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        function startDrawing(e) {
+            if (!drawingMode) return;
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.strokeStyle = penColor;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
+
+        function draw(e) {
+            if (!isDrawing || !drawingMode) return;
+            const rect = canvas.getBoundingClientRect();
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+    </script>
+</body>
+</html>
